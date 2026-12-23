@@ -21,6 +21,10 @@ import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 import warnings
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 warnings.filterwarnings("ignore")
 
 
@@ -590,13 +594,14 @@ def build_email_message(psi_value, ks_result, fairness_metrics, dashboard_url):
 
 
 def send_email_alert(subject, message, to_email="harinit0506@gmail.com"):
-    sender_email = "jahnavibabu02@gmail.com"
-    sender_password = "yfhv riat dxyg jyth "
+    sender_email = os.getenv("SENDER_EMAIL")
+    sender_password = os.getenv("SENDER_PASSWORD")"
 
     try:
         msg = MIMEMultipart()
         msg["From"] = sender_email
-        msg["To"] = to_email
+        msg["To"] = to_emailsender_email = os.getenv("SENDER_EMAIL")
+sender_password = os.getenv("SENDER_PASSWORD")
         msg["Subject"] = subject
 
         msg.attach(MIMEText(message, "plain"))
